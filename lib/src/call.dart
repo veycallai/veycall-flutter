@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -88,7 +87,7 @@ class VeycallCall extends ChangeNotifier {
         onDrained: _drained,
         onInterrupted: end,
       );
-      if (_ended) return audio.stop();
+      if (_ended) return await audio.stop();
       final url = await api.createSession();
       if (_ended) return;
       final ws = _ws = _connect(url.replace(queryParameters: {...url.queryParameters, 'audio': 'pcm'}));
